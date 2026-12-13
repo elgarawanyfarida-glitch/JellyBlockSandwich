@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://be8qbmt0fe144"]
+
+[ext_resource type="Script" uid="uid://c3ubxpp10k6x6" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://dknjwygg0l515" path="res://assets/sprites/pixil-frame-0 (1).png" id="2_qhqgy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mq8aq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qhqgy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1703c"]
+size = Vector2(7, 6.5)
+
+[node name="Player" type="CharacterBody2D" unique_id=638940915]
+z_index = 5
+collision_layer = 2
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1282390473]
+position = Vector2(3, 1)
+sprite_frames = SubResource("SpriteFrames_mq8aq")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.66191816
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329097731]
+position = Vector2(0.5, -4.75)
+shape = SubResource("RectangleShape2D_1703c")
